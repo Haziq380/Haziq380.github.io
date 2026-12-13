@@ -1,4 +1,4 @@
-# Muhammad Haziq | ePortfolio (version 2)
+# Muhammad Haziq | ePortfolio 
 
 Live site: https://YOUR-USERNAME.github.io
 
