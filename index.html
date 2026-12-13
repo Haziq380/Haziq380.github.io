@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Muhammad Haziq | ePortfolio</title>
-  <meta name="description" content="ePortfolio of Muhammad Haziq, science undergraduate at University of Cyberjaya.">
+  <title>Muhammad Haziq | Data Engineering ePortfolio</title>
+  <meta name="description" content="ePortfolio of Muhammad Haziq, Computer Science (Data Engineering) student at Universiti Teknologi Malaysia.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400&family=Sora:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -15,60 +15,88 @@
     <a class="brand" href="#top">Muhammad Haziq</a>
     <nav aria-label="Main">
       <a href="#about">About</a>
-      <a href="#education">Education</a>
       <a href="#projects">Projects</a>
+      <a href="#stack">Tech stack</a>
+      <a href="#education">Education</a>
       <a href="#reflections">Reflections</a>
-      <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main id="top">
     <section class="hero">
-      <div class="tile" aria-hidden="true">
-        <span class="tile-num">01</span>
-        <span class="tile-sym">Mh</span>
-        <span class="tile-name">Haziq</span>
-      </div>
-      <div>
-        <h1>Science student learning by testing things.</h1>
-        <p class="lead">I study biology, chemistry and physics at University of Cyberjaya. This ePortfolio collects my coursework, projects and reflections in one place.</p>
-        <p><a class="button" href="#projects">See my projects</a></p>
-      </div>
+      <h1>I build the pipelines that turn messy data into answers.</h1>
+      <p class="lead">Data engineering student at Universiti Teknologi Malaysia. I like clean schemas, reliable ETL, and dashboards people can trust.</p>
+      <p class="actions"><a class="button" href="#projects">See my projects</a> <a class="ghost" href="#contact">Get in touch</a></p>
+
+      <figure class="pipeline">
+        <svg id="pipe" viewBox="0 0 640 130" role="img" aria-label="Data flowing from source through ingest and transform to a warehouse and dashboard">
+          <path id="track" d="M60 50 H580" fill="none" stroke="#2c4666" stroke-width="3"/>
+          <g class="node"><circle cx="60" cy="50" r="16"/><text x="60" y="100">Source</text></g>
+          <g class="node"><circle cx="190" cy="50" r="16"/><text x="190" y="100">Ingest</text></g>
+          <g class="node hot"><circle cx="320" cy="50" r="16"/><text x="320" y="100">Transform</text></g>
+          <g class="node"><circle cx="450" cy="50" r="16"/><text x="450" y="100">Warehouse</text></g>
+          <g class="node"><circle cx="580" cy="50" r="16"/><text x="580" y="100">Dashboard</text></g>
+          <g id="packets"></g>
+        </svg>
+        <figcaption>Raw records (amber) are cleaned at Transform and leave as trusted data (cyan).</figcaption>
+      </figure>
     </section>
 
     <section id="about">
       <h2>About me</h2>
-      <p>Write 3–4 sentences here: who you are, what you enjoy studying, and what you want to do after your degree.</p>
+      <pre class="code" aria-label="About me as a SQL query"><code><span class="k">SELECT</span> name, university, programme
+<span class="k">FROM</span>   students
+<span class="k">WHERE</span>  focus = <span class="s">'data engineering'</span>;
+
+<span class="c">-- Muhammad Haziq | UTM | BCS (Data Engineering) with Honours</span></code></pre>
+      <p>Write 3 to 4 sentences here: what got you into data, the kind of problems you enjoy solving, and the role you want after graduation.</p>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <ul class="rows">
+        <li>
+          <a href="projects/project-1.html">Batch ETL pipeline</a>
+          <span>Replace this: what data you loaded, how you cleaned it, and what the result was.</span>
+          <ul class="tags"><li>Python</li><li>Airflow</li><li>PostgreSQL</li></ul>
+        </li>
+        <li>
+          <a href="projects/project-2.html">Data warehouse design</a>
+          <span>Replace this: describe your star schema, fact and dimension tables, and the queries it supports.</span>
+          <ul class="tags"><li>SQL</li><li>Star schema</li><li>dbt</li></ul>
+        </li>
+        <li>
+          <a href="projects/project-3.html">Dashboard or analysis</a>
+          <span>Replace this: the question you answered and the insight you found.</span>
+          <ul class="tags"><li>Python</li><li>Pandas</li><li>Power BI</li></ul>
+        </li>
+      </ul>
+    </section>
+
+    <section id="stack">
+      <h2>Tech stack</h2>
+      <dl class="stack">
+        <div><dt>Languages</dt><dd>Python, SQL, Java</dd></div>
+        <div><dt>Orchestration</dt><dd>Apache Airflow</dd></div>
+        <div><dt>Processing</dt><dd>Pandas, Apache Spark</dd></div>
+        <div><dt>Storage</dt><dd>PostgreSQL, MySQL, data warehouses</dd></div>
+        <div><dt>Tools</dt><dd>Git, GitHub, Docker, Power BI</dd></div>
+      </dl>
+      <p class="note">Edit this list to show only tools you have actually used.</p>
     </section>
 
     <section id="education">
       <h2>Education</h2>
-      <dl class="rows">
-        <div><dt>University of Cyberjaya</dt><dd>Undergraduate, science programme (add your programme name and intake year)</dd></div>
-        <div><dt>Courses this stage</dt><dd>Biology 2, Chemistry 2, Physics</dd></div>
+      <dl class="stack">
+        <div><dt>Universiti Teknologi Malaysia</dt><dd>Bachelor of Computer Science (Data Engineering) with Honours. Add your intake year and expected graduation.</dd></div>
+        <div><dt>Relevant courses</dt><dd>Add courses such as databases, data structures, and data warehousing.</dd></div>
       </dl>
-    </section>
-
-    <section id="projects">
-      <h2>Projects and assignments</h2>
-      <ul class="rows">
-        <li><a href="projects/project-1.html">Project title one</a><span>Course name · Semester. One sentence on what you did and learned.</span></li>
-        <li><a href="projects/project-2.html">Project title two</a><span>Course name · Semester. One sentence on what you did and learned.</span></li>
-        <li><a href="documents/report-1.pdf">Lab report or industrial talk report</a><span>Upload the PDF to the documents folder and link it here.</span></li>
-      </ul>
     </section>
 
     <section id="reflections">
       <h2>Reflections</h2>
-      <p>Add a short paragraph on what you learned this semester, what was difficult, and what you will do differently next time.</p>
-    </section>
-
-    <section id="skills">
-      <h2>Skills</h2>
-      <ul class="chips">
-        <li>Laboratory techniques</li><li>Report writing</li><li>Data analysis</li><li>Teamwork</li><li>Presentation</li>
-      </ul>
+      <p>Add a short paragraph on what you learned this semester, what was difficult, and what you will improve next.</p>
     </section>
 
     <section id="contact">
@@ -79,6 +107,7 @@
     </section>
   </main>
 
-  <footer>© 2026 Muhammad Haziq · University of Cyberjaya</footer>
+  <footer>© 2026 Muhammad Haziq · Universiti Teknologi Malaysia</footer>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
