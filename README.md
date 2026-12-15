@@ -1,6 +1,6 @@
 # Muhammad Haziq | ePortfolio 
 
-Live site: https://YOUR-USERNAME.github.io
+Live site: https://Haziq380.github.io
 
 ```
 ├── index.html
