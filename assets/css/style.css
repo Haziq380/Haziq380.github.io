@@ -85,3 +85,19 @@ footer{padding:1.5rem 0 2rem;font-size:.9rem}
   background:var(--soft);
   border-radius:10px;
 }
+.portrait{position:relative;width:min(100%,24rem);margin:0 auto;padding:0 1.5rem 1.5rem 0}
+.portrait-frame{position:relative;z-index:2;aspect-ratio:4/5;overflow:hidden;background:var(--soft);border:3px solid var(--indigo);border-radius:999px 999px 28px 28px}
+.portrait-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .5s}
+.portrait:hover .portrait-frame img{transform:scale(1.06)}
+/* coral block behind the photo */
+.portrait::before{content:"";position:absolute;inset:1.5rem 0 0 1.5rem;z-index:1;background:var(--coral);border:3px solid var(--indigo);border-radius:999px 999px 28px 28px;transition:transform .3s}
+.portrait:hover::before{transform:translate(.4rem,.4rem)}
+/* dot grid */
+.portrait::after{content:"";position:absolute;left:-1rem;bottom:.5rem;width:6rem;height:6rem;z-index:0;background-image:radial-gradient(var(--indigo) 2px,transparent 2px);background-size:14px 14px}
+/* floating tags */
+.chip{position:absolute;z-index:3;padding:.25rem .85rem;background:var(--paper);color:var(--indigo);border:2px solid var(--indigo);border-radius:999px;font:.8rem "JetBrains Mono",monospace;white-space:nowrap;animation:float 5s ease-in-out infinite}
+.chip-a{top:12%;left:-.5rem}
+.chip-b{bottom:14%;right:0;animation-delay:-1.6s}
+.chip-c{top:46%;left:-.75rem;animation-delay:-3.2s;background:var(--indigo);color:var(--paper)}
+@keyframes float{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.chip{animation:none}.portrait-frame img,.portrait::before{transition:none}}
