@@ -79,8 +79,9 @@ footer{padding:1.5rem 0 2rem;font-size:.9rem}
 .card .thumb{
   display:block;
   width:100%;
-  height:8rem;
+  height:18rem;
   margin:.5rem 0;
-  object-fit:cover;
+  object-fit:contain;
+  background:var(--soft);
   border-radius:10px;
 }
